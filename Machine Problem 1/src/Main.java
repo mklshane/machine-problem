@@ -21,38 +21,50 @@ public class Main {
     }while(noOfProcess < 3 || noOfProcess > 10);
         scanner.nextLine();
 
-        for (int i = 0; i < noOfProcess; i++) {
-            // enter process ID
-            while(true){
-                System.out.print("Enter process ID: ");
-                processID = scanner.nextLine();
 
-            if (isUniqueID(processes, processID)){
-                break;
-            } else {
-                System.out.println("Process ID already exists. Please try another ID.");
-            }
+            for (int j = 0; j < noOfProcess; j++) {
+                // enter process ID
+                while(true){
+                    System.out.print("Enter process ID: ");
+                    processID = scanner.nextLine();
+
+                    if (isUniqueID(processes, processID)){
+                        processes.add(new Process(processID, 0, 0));
+                        break;
+                    } else {
+                        System.out.println("Process ID already exists. Please try another ID.");
+                    }
             }
 
-            // enter arrival time
-            while(true) {
-                System.out.printf("Enter arrival time for %s: ", processID);
-                arrivalTime = scanner.nextInt();
-                if(isUniqueAT(processes,arrivalTime)){
-                    break;
-                }else {
-                    System.out.println("Arrival Time already exists. Please try another arrival time.");
+            }
+
+            for (int i = 0; i < noOfProcess; i++) {
+                // enter arrival time
+                while(true) {
+                    System.out.printf("Enter arrival time for %s: ", processes.get(i).processID);
+                    arrivalTime = scanner.nextInt();
+                    if(isUniqueAT(processes,arrivalTime)){
+                        processes.get(i).arrivalTime = arrivalTime;
+                        break;
+                    }else {
+                        System.out.println("Arrival Time already exists. Please try another arrival time.");
+                    }
                 }
+
             }
 
-            // enter burst time
-            System.out.printf("Enter burst time for %s: ", processID);
-            burstTime = scanner.nextInt();
-            scanner.nextLine();
+            for (int i = 0; i < noOfProcess; i++) {
+                // enter burst time
+                System.out.printf("Enter burst time for %s: ", processes.get(i).processID);
+                processes.get(i).burstTime = scanner.nextInt();
+                scanner.nextLine();
+            }
 
-            processes.add(new Process(processID, arrivalTime, burstTime));
 
-        }
+
+
+
+
 
         Collections.sort(processes, Comparator.comparingInt(p -> p.arrivalTime)) ;
         System.out.println("\nProcesses Sorted by Arrival Time:");
@@ -93,7 +105,7 @@ public class Main {
 
     public static boolean isUniqueAT(ArrayList<Process> processes, int arrivalTime) {
         for(Process p: processes){
-            if(p.arrivalTime == arrivalTime){
+            if(p.arrivalTime != 0 && p.arrivalTime == arrivalTime){
                 return false;
             }
         }
