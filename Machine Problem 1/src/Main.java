@@ -12,6 +12,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         ArrayList<Process> processes = new ArrayList<>();
+
         do{
         System.out.print("Enter the no. of processes: ");
         noOfProcess = scanner.nextInt();
@@ -59,11 +60,6 @@ public class Main {
                 processes.get(i).burstTime = scanner.nextInt();
                 scanner.nextLine();
             }
-
-
-
-
-
 
 
         Collections.sort(processes, Comparator.comparingInt(p -> p.arrivalTime)) ;
